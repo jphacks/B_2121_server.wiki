@@ -1,4 +1,6 @@
 # Goyotashi
+This is the API specification of goyotashi server
+
 ## Version: 0.1.0
 
 ### /community/{id}
