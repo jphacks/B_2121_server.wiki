@@ -116,7 +116,7 @@ Get private comments for a restaurant
 #### PUT
 ##### Summary:
 
-Create a new community
+Update comment of the restaurant
 
 ##### Parameters
 
