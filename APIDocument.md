@@ -47,6 +47,7 @@ List restaurants in a community
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | id | path |  | Yes | integer |
+|  |  |  | No | [pageQuery](#pagequery) |
 
 ##### Responses
 
@@ -143,6 +144,7 @@ List users in a community
 | Name | Located in | Description | Required | Schema |
 | ---- | ---------- | ----------- | -------- | ---- |
 | id | path |  | Yes | integer |
+|  |  |  | No | [pageQuery](#pagequery) |
 
 ##### Responses
 
@@ -150,6 +152,48 @@ List users in a community
 | ---- | ----------- |
 | 200 | OK |
 | 404 | Not found  |
+
+### /community/search
+
+#### GET
+##### Summary:
+
+Search communities using keyword and location
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+|  |  |  | No | [pageQuery](#pagequery) |
+| keyword | query |  | Yes | string |
+| center | query |  | No | [location](#location) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+
+### /restaurant/search
+
+#### GET
+##### Summary:
+
+Search restaurants using keyword and location
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+|  |  |  | No | [pageQuery](#pagequery) |
+| keyword | query |  | Yes | string |
+| center | query |  | Yes | [location](#location) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
 
 ### /user/{id}/communities
 
@@ -184,6 +228,78 @@ Create a new user
 | ---- | ----------- |
 | 201 | Created |
 
+### /user/me
+
+#### GET
+##### Summary:
+
+Get my profile in detail
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+
+### /user/{id}/bookmark
+
+#### GET
+##### Summary:
+
+Get bookmarking list of the specified user
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path |  | Yes | [long](#long) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+
+#### POST
+##### Summary:
+
+Create a new bookmark
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path |  | Yes | [long](#long) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 201 | Created |
+| 404 | User or community not found |
+| 409 | This community is already bookmarked by the specified user |
+
+### /user/{id}/bookmark/{community_id}
+
+#### DELETE
+##### Summary:
+
+Delete bookmark from the specified user
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path |  | Yes | [long](#long) |
+| community_id | path |  | Yes | [long](#long) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 204 | No content The bookmark was deleted successfully  |
+| 404 | Not Found Community or restraunt is not registered, or the list of the specified community does not contain the specified restaurant.  |
+
 ### Models
 
 
@@ -205,6 +321,12 @@ Goyotashi community
 | description | string |  | No |
 | location | [location](#location) |  | No |
 
+#### community_detail
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| community_detail |  |  |  |
+
 #### createCommunityRequest
 
 | Name | Type | Description | Required |
@@ -220,6 +342,7 @@ Restaurant
 | id | [long](#long) |  | Yes |
 | name | string |  | Yes |
 | location | [location](#location) |  | Yes |
+| image_url | string (uri) |  | No |
 
 #### addRestaurantRequest
 
@@ -237,6 +360,7 @@ Reperesents user
 | ---- | ---- | ----------- | -------- |
 | id | [long](#long) |  | Yes |
 | name | string |  | Yes |
+| profile_image_url | string (uri) |  | No |
 
 #### bookmark
 
@@ -290,17 +414,17 @@ Update private comments for a restaurant
 | ---- | ---- | ----------- | -------- |
 | long | integer |  |  |
 
-#### authVender
+#### authVendor
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| authVender | string |  |  |
+| authVendor | string |  |  |
 
 #### authInfo
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| vender | [authVender](#authvender) |  | Yes |
+| vendor | [authVendor](#authvendor) |  | Yes |
 | token | string |  | Yes |
 
 #### createUserRequest
@@ -308,4 +432,10 @@ Update private comments for a restaurant
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | name | string |  | Yes |
-| vender | [authVender](#authvender) |  | Yes |
+| vendor | [authVendor](#authvendor) |  | Yes |
+
+#### user_detail
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| user_detail |  |  |  |
