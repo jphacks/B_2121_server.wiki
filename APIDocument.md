@@ -434,8 +434,15 @@ Update private comments for a restaurant
 | name | string |  | Yes |
 | vendor | [authVendor](#authvendor) |  | Yes |
 
-#### user_detail
+#### userDetail
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| user_detail |  |  |  |
+| userDetail |  |  |  |
+
+#### createUserResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| user | [user](#user) |  | Yes |
+| auth_info | [authInfo](#authinfo) |  | Yes |
