@@ -241,6 +241,15 @@ Get my profile in detail
 | ---- | ----------- |
 | 200 | OK |
 
+### /user/profile
+
+#### POST
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+
 ### /user/{id}/bookmark
 
 #### GET
@@ -446,3 +455,9 @@ Update private comments for a restaurant
 | ---- | ---- | ----------- | -------- |
 | user | [user](#user) |  | Yes |
 | auth_info | [authInfo](#authinfo) |  | Yes |
+
+#### uploadImageProfileResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| imageUrl | string |  | Yes |
