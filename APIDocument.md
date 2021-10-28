@@ -166,7 +166,8 @@ Search communities using keyword and location
 | ---- | ---------- | ----------- | -------- | ---- |
 |  |  |  | No | [pageQuery](#pagequery) |
 | keyword | query |  | Yes | string |
-| center | query |  | No | [location](#location) |
+| center_lat | query |  | No | double |
+| center_lng | query |  | No | double |
 
 ##### Responses
 
@@ -187,7 +188,8 @@ Search restaurants using keyword and location
 | ---- | ---------- | ----------- | -------- | ---- |
 |  |  |  | No | [pageQuery](#pagequery) |
 | keyword | query |  | Yes | string |
-| center | query |  | No | [location](#location) |
+| center_lat | query |  | No | double |
+| center_lng | query |  | No | double |
 
 ##### Responses
 
