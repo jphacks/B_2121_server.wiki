@@ -187,13 +187,33 @@ Search restaurants using keyword and location
 | ---- | ---------- | ----------- | -------- | ---- |
 |  |  |  | No | [pageQuery](#pagequery) |
 | keyword | query |  | Yes | string |
-| center | query |  | Yes | [location](#location) |
+| center | query |  | No | [location](#location) |
 
 ##### Responses
 
 | Code | Description |
 | ---- | ----------- |
 | 200 | OK |
+
+### /restaurant/{id}
+
+#### GET
+##### Summary:
+
+Get information about the speicifed restaurant.
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path |  | Yes | long |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+| 404 | Not found |
 
 ### /user/{id}/communities
 
@@ -487,3 +507,9 @@ Update private comments for a restaurant
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | listCommunityRestaurantsResponse |  |  |  |
+
+#### searchRestaurantResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| searchRestaurantResponse |  |  |  |
