@@ -461,3 +461,9 @@ Update private comments for a restaurant
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | imageUrl | string |  | Yes |
+
+#### listUserCommunityResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| listUserCommunityResponse |  |  |  |
