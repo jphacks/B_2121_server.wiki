@@ -340,7 +340,9 @@ Goyotashi community
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| createCommunityRequest | object |  |  |
+| name | string |  | Yes |
+| description | string |  | Yes |
+| location | [location](#location) |  | Yes |
 
 #### restaurant
 
@@ -462,8 +464,26 @@ Update private comments for a restaurant
 | ---- | ---- | ----------- | -------- |
 | imageUrl | string |  | Yes |
 
+#### listCommunityUsersResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| listCommunityUsersResponse |  |  |  |
+
+#### searchCommunityResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| searchCommunityResponse |  |  |  |
+
 #### listUserCommunityResponse
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | listUserCommunityResponse |  |  |  |
+
+#### listCommunityRestaurantsResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| listCommunityRestaurantsResponse |  |  |  |
