@@ -237,6 +237,27 @@ Get communities where the specified user joins
 | ---- | ----------- |
 | 200 | OK |
 
+### /user/{id}/communities/{community_id}
+
+#### DELETE
+##### Summary:
+
+Leave a community
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path |  | Yes | [long](#long) |
+| community_id | path |  | Yes | [long](#long) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 204 | No content Successfully leaved  |
+| 404 | Not Found  |
+
 ### /user
 
 #### POST
@@ -262,6 +283,19 @@ Get my profile in detail
 | Code | Description |
 | ---- | ----------- |
 | 200 | OK |
+
+### /user/me/communities
+
+#### POST
+##### Summary:
+
+Join a community
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 204 | NoContent |
 
 ### /user/profile
 
@@ -515,3 +549,15 @@ Update private comments for a restaurant
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
 | searchRestaurantResponse |  |  |  |
+
+#### listUserBookmarkResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| listUserBookmarkResponse |  |  |  |
+
+#### joinCommunityRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| community_id | [long](#long) |  | Yes |
