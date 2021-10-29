@@ -22,6 +22,25 @@ Get a community by id
 | ---- | ----------- |
 | 200 | OK |
 
+### /community/{id}/token
+
+#### GET
+##### Summary:
+
+Get an invite token
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path |  | Yes | integer |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+
 ### /community
 
 #### POST
@@ -557,4 +576,11 @@ Update private comments for a restaurant
 
 | Name | Type | Description | Required |
 | ---- | ---- | ----------- | -------- |
-| community_id | [long](#long) |  | Yes |
+| invite_token | string |  | Yes |
+
+#### getCommunityIdTokenResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| invite_token | string |  | Yes |
+| expires_in | integer | Token dulation (seconds) | Yes |
