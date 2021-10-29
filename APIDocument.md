@@ -22,6 +22,25 @@ Get a community by id
 | ---- | ----------- |
 | 200 | OK |
 
+#### PUT
+##### Summary:
+
+Update community infomation
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path |  | Yes | long |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+| 401 | Forbidden |
+| 404 | Not found |
+
 ### /community/{id}/token
 
 #### GET
