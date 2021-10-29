@@ -236,6 +236,26 @@ Get information about the speicifed restaurant.
 | 200 | OK |
 | 404 | Not found |
 
+### /restaurant/{id}/other
+
+#### GET
+##### Summary:
+
+Get other communities which have the secified in thier lists
+
+##### Parameters
+
+| Name | Located in | Description | Required | Schema |
+| ---- | ---------- | ----------- | -------- | ---- |
+| id | path |  | Yes | [long](#long) |
+| community_id | query |  | Yes | [long](#long) |
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+
 ### /user/{id}/communities
 
 #### GET
@@ -407,6 +427,12 @@ Goyotashi community
 | imageUrls | [ string ] |  | Yes |
 | num_user | integer |  | Yes |
 | num_restaurant | integer |  | Yes |
+
+#### getOtherCommunityResponse
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| communities | [ [community](#community) ] |  | Yes |
 
 #### createCommunityRequest
 
