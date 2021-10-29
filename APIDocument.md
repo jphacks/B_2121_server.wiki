@@ -323,6 +323,17 @@ Get my profile in detail
 | ---- | ----------- |
 | 200 | OK |
 
+#### PUT
+##### Summary:
+
+Update my profile
+
+##### Responses
+
+| Code | Description |
+| ---- | ----------- |
+| 200 | OK |
+
 ### /user/me/communities
 
 #### POST
@@ -610,3 +621,9 @@ Update private comments for a restaurant
 | ---- | ---- | ----------- | -------- |
 | invite_token | string |  | Yes |
 | expires_in | integer | Token dulation (seconds) | Yes |
+
+#### putUserMeRequest
+
+| Name | Type | Description | Required |
+| ---- | ---- | ----------- | -------- |
+| name | string |  | No |
