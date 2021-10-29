@@ -383,14 +383,11 @@ Goyotashi community
 | ---- | ---- | ----------- | -------- |
 | id | [long](#long) |  | Yes |
 | name | string |  | Yes |
-| description | string |  | No |
-| location | [location](#location) |  | No |
-
-#### community_detail
-
-| Name | Type | Description | Required |
-| ---- | ---- | ----------- | -------- |
-| community_detail |  |  |  |
+| description | string |  | Yes |
+| location | [location](#location) |  | Yes |
+| imageUrls | [ string ] |  | Yes |
+| num_user | integer |  | Yes |
+| num_restaurant | integer |  | Yes |
 
 #### createCommunityRequest
 
